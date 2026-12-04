@@ -1,0 +1,109 @@
+# Clearance fees charged by the carrier that delivers the parcel in the EU.
+# Only amounts published on the carrier's own site. Anything else goes under `unconfirmed`
+# and is never used by the calculator.
+#
+# vat:
+#   included            published price includes VAT
+#   exempt_in_vat_base  no VAT on the fee, but the fee is added to the import VAT base
+#   plus_vat            VAT on top of the published amount
+#   unknown             the page does not say (the calculator adds nothing)
+# applies_if:
+#   always              every parcel cleared by this carrier
+#   import_charges_due  only when the carrier has to collect duty, fees or VAT
+# tiers: by intrinsic value of the goods (EUR), the last one open-ended.
+
+carriers:
+- id: deutsche-post
+  name: Deutsche Post / DHL Paket (postal parcels)
+  country: DE
+  fee_name: Auslagepauschale
+  applies_if: import_charges_due
+  vat: included
+  from: null
+  to: null
+  tiers:
+  - amount_eur: 7.50
+  note: >-
+    Charged whatever the value of the goods, when Deutsche Post advances import charges to customs.
+    Not charged if the recipient clears the parcel at an inland customs office, or if no import
+    charges are due. The page gives "7,50 EUR" and DHL's copy of it says "brutto".
+  source:
+    url: https://www.deutschepost.de/de/hilfe-kundenservice/post-international/zollinformation/fragen-zu-kosten.html
+    type: official
+    checked: 2026-12-04
+
+- id: bpost
+  name: bpost
+  country: BE
+  fee_name: Customs formalities fee
+  applies_if: always
+  vat: exempt_in_vat_base
+  from: 2026-01-01
+  to: null
+  tiers:
+  - value_max_eur: 150
+    amount_eur: 21.50
+  - amount_eur: 40.00
+  note: >-
+    From 1 Jan 2026. 0 EUR for private gifts up to 45 EUR (the sender has to prove it is a gift;
+    alcohol, perfume and tobacco pay anyway). bpost says the fee is VAT-exempt because it is added to
+    the price of the goods for the import VAT, so the recipient pays VAT on it through import VAT.
+  source:
+    url: https://www.bpost.be/en/faq/how-are-import-costs-calculated
+    type: official
+    checked: 2026-12-04
+
+- id: an-post
+  name: An Post
+  country: IE
+  fee_name: Customs administration fee
+  applies_if: import_charges_due
+  vat: unknown
+  from: 2026-02-03
+  to: null
+  tiers:
+  - amount_eur: 6.95
+  note: >-
+    "From February 03rd 2026, the customs administration fee payable will change to EUR 6.95."
+    Payable by the receiver on items from outside the EU/EEA, added to the charges applied by Revenue.
+    Not refundable. The page does not say whether VAT applies to the fee.
+  source:
+    url: https://www.anpost.com/customs
+    type: official
+    checked: 2026-12-04
+
+unconfirmed:
+- claim: >-
+    Royal Mail PDDP (UK sender pays EU duty, UHF and VAT up front) adds a handling fee of GBP 1 per
+    parcel, 50p to Ireland. Royal Mail's own PDDP page returns 403 to scripts, so it is not checked here.
+  source:
+    url: https://www.parcelandpostaltechnologyinternational.com/news/cross-border/etsy-introduces-upfront-delivery-duty-payments-to-simplify-shipping-between-uk-and-eu.html
+    type: press
+  official_page: https://www.royalmail.com/business/international/guide/delivered-duties-paid-ioss/pddp
+- claim: >-
+    PostNord Sweden charges SEK 100 for a low-value declaration and SEK 175 for a standard one.
+    postnord.se returns 403 to scripts.
+  source:
+    url: https://hurbra.se/?p=23044
+    type: press
+  official_page: https://www.postnord.se/en/private/preparations/customs-information/common-questions-and-answers-about-vat-on-shipment-from-non-EU-countries
+
+gaps:
+- carrier: Poste Italiane (IT)
+  why: The FAQ says "Diritti Postali" vary with the value of the goods and the payment method, and gives no table.
+  url: https://www.poste.it/assistenza/faq-dogana
+- carrier: PostNL (NL)
+  why: The calculation page timed out from our runner; the amount was not read.
+  url: https://www.postnl.nl/klantenservice/inklaringskosten/berekenen/
+- carrier: Correos (ES)
+  why: The page names the fee ("Gestión de la importación de envíos de escaso valor") but sends you to the general tariffs for the amount.
+  url: https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue
+- carrier: La Poste / Colissimo (FR)
+  why: No published amount found on laposte.fr.
+  url: https://www.laposte.fr/conseils-pratiques/comment-payer-frais-de-douane-colis-international
+- carrier: PostNord Denmark (DK)
+  why: The price sheet PDF returns 403 to scripts.
+  url: https://www.postnord.dk/siteassets/pdf/priser/eng/2026/en-prisark-importgebyr-1.-juli-v2.pdf
+- carrier: Express carriers (DHL Express, UPS, FedEx)
+  why: Brokerage fees vary by country, value and account; not added yet.
+  url: https://www.dhl.com/es-es/home/express/products-and-solutions/products-and-services-overview/customs-services.html

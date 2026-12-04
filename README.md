@@ -11,7 +11,11 @@ What a small parcel sent from outside the EU (UK, US, Switzerland, Norway…) to
   - **Netherlands** and **Belgium**: national fees were proposed and are not in force (press sources only, kept under `unconfirmed`);
   - the other 21 countries are not researched yet (`coverage: skeleton`);
 - import **VAT** at the standard rate of each of the 27 (from the Commission's [Your Europe table](https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm)), which also applies to the duty and the handling fee;
-- the **carrier's own clearance fee** (in progress).
+- the **carrier's own clearance fee**, only where the carrier publishes it (`data/carriers.yaml`). As of 4 Dec 2026:
+  - **Deutsche Post** (DE): €7.50 per parcel when it has to collect import charges, VAT included ([source](https://www.deutschepost.de/de/hilfe-kundenservice/post-international/zollinformation/fragen-zu-kosten.html));
+  - **bpost** (BE): €21.50 up to €150 and €40 above, from 1 Jan 2026. bpost adds the fee to the import VAT base, so you also pay 21 % VAT on it ([source](https://www.bpost.be/en/faq/how-are-import-costs-calculated));
+  - **An Post** (IE): €6.95 since 3 Feb 2026 ([source](https://www.anpost.com/customs));
+  - not published or not readable by a script: Poste Italiane, PostNL, Correos, La Poste, PostNord, Royal Mail PDDP (listed under `gaps` and `unconfirmed`).
 
 "Distinct item" means distinct tariff classification: five T-shirts pay one €3 and one €2.
 
@@ -28,7 +32,14 @@ r = calculate([Line("jumper", 15), Line("jumper", 15), Line("backpack", 10)],
               transport=5, country=load_countries()["IE"], eu=load_eu(),
               day=dt.date(2026, 11, 15), carrier_fee=10)
 print(r.import_charges, r.at_the_door)   # 22.65 32.65
+
+from epf.carriers import load_carriers
+r = calculate([Line("mug", 20)], transport=0, country=load_countries()["BE"], eu=load_eu(),
+              day=dt.date(2026, 12, 4), carrier=load_carriers()["bpost"])
+print(r.import_charges, r.carrier_fee, r.at_the_door)   # 14.77 21.50 36.27
 ```
+
+A €20 mug from the UK costs a Belgian customer €36.27 at the door with bpost: €3 duty, €2 handling fee, €21.50 bpost fee and €9.77 VAT (on goods, duty, fee and the bpost fee).
 
 The tests reproduce the four worked examples published by Irish Revenue ([How the fee applies](https://www.revenue.ie/en/customs/individuals/union-handling-fee/how-the-fee-applies.aspx)) to the cent.
 

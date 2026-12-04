@@ -6,7 +6,7 @@ Follows the worked examples on revenue.ie (Union Handling Fee pages):
 - UHF per distinct category whatever the value;
 - VAT on goods + transport + duty + UHF (national fees are kept out of the VAT base);
 - national fees count only between their from and to dates, whatever the status says today;
-- the carrier's own clearance fee is outside import charges.
+- the carrier's own clearance fee is outside import charges, but when the carrier says its fee is\n  added to the import VAT base (bpost), the VAT on it is counted in import VAT.
 Transport is split equally between distinct lines, as in revenue.ie example 1.
 """
 from __future__ import annotations
@@ -59,7 +59,12 @@ def _active(rule: dict, day: dt.date) -> bool:
 
 
 def calculate(lines: list[Line], transport: float, country: dict, eu: dict,
-              day: dt.date, carrier_fee: float = 0) -> Result:
+              day: dt.date, carrier_fee: float = 0, carrier: dict | None = None) -> Result:
+    """`carrier_fee` is a fee you already know (added as is, outside VAT).
+    `carrier` is an entry of data/carriers.yaml; its fee is worked out from the tiers and,
+    if the carrier says so, added to the import VAT base. Pass one or the other."""
+    if carrier is not None and carrier_fee:
+        raise ValueError("pass carrier_fee or carrier, not both")
     if not lines:
         raise ValueError("at least one line")
     # merge lines of the same category (two jumpers = one distinct item)
@@ -120,10 +125,21 @@ def calculate(lines: list[Line], transport: float, country: dict, eu: dict,
         national += amt
         breakdown.append({"national_fee": f["name"], "amount": str(amt)})
 
+    cf = _r(_d(carrier_fee))
+    if carrier is not None:
+        from .carriers import carrier_fee as _cfee
+        due = bool(duty_total or uhf_total or national
+                   or any(r and b for r, b in vat_by_rate.items()))
+        cf = _r(_cfee(carrier, intrinsic, day, due))
+        if cf and carrier["vat"] == "exempt_in_vat_base":
+            if std_vat is None:
+                raise ValueError(f"no standard VAT rate for {country.get('country')}")
+            vat_by_rate[_d(std_vat)] = vat_by_rate.get(_d(std_vat), Decimal(0)) + cf
+        breakdown.append({"carrier_fee": carrier["id"], "amount": str(cf), "vat": carrier["vat"]})
+
     for rate, base in vat_by_rate.items():
         vat_total += _r(base * rate / 100)
 
     charges = duty_total + uhf_total + national + vat_total
-    cf = _r(_d(carrier_fee))
     return Result(_r(intrinsic), low, _r(duty_total), _r(uhf_total), _r(national),
                   _r(vat_total), _r(charges), cf, _r(charges + cf), breakdown)

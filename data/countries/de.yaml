@@ -6,7 +6,7 @@ national_fees: []
 unconfirmed: []
 gaps:
 - National fees on low-value parcels not researched yet.
-- Carrier clearance fees.
+- Carrier fees other than Deutsche Post (in data/carriers.yaml): DHL Express, UPS, Hermes, GLS.
 vat:
   standard: 19
   source:

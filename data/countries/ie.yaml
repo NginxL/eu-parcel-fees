@@ -18,4 +18,4 @@ customs_source:
   checked: 2026-12-04
 unconfirmed: []
 gaps:
-- Carrier clearance fees (An Post, DHL, UPS, Royal Mail DDP 50p to Ireland).
+- Carrier fees other than An Post (in data/carriers.yaml): DHL, UPS, Royal Mail PDDP (unconfirmed).

@@ -16,7 +16,7 @@ unconfirmed:
     type: press
 gaps:
 - Official confirmation (SPF Finances / AGD&A) that the national fee was withdrawn.
-- Carrier clearance fees (bpost, DHL, UPS).
+- Carrier fees other than bpost (in data/carriers.yaml): DHL, UPS.
 vat:
   standard: 21
   source:
