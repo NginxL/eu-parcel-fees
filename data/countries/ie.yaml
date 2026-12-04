@@ -1,0 +1,14 @@
+country: IE
+name: Ireland
+updated: 2026-12-04
+coverage: partial
+vat:
+  standard: 23
+  note: Reduced and zero rates exist (e.g. children's clothing 0 %); pass the rate per item.
+  source: {url: "https://www.revenue.ie/en/customs/individuals/union-handling-fee/how-the-fee-applies.aspx", type: official, checked: 2026-12-04}
+national_fees: []
+national_fees_note: No national fee on low-value parcels found on revenue.ie.
+customs_source: {url: "https://www.revenue.ie/en/customs/individuals/union-handling-fee/index.aspx", type: official, checked: 2026-12-04}
+unconfirmed: []
+gaps:
+  - Carrier clearance fees (An Post, DHL, UPS, Royal Mail DDP 50p to Ireland).

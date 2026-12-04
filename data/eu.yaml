@@ -1,0 +1,27 @@
+# EU-wide charges on B2C distance sales imported from outside the EU.
+# Every rule needs an official source (EU institution or national customs).
+updated: 2026-12-04
+low_value_threshold_eur: 150
+rules:
+  - id: flat_duty
+    name: Temporary flat customs duty on low-value consignments
+    amount_eur: 3
+    per: category          # each distinct tariff classification in the parcel, not each unit
+    applies_if: intrinsic_value_le_threshold
+    from: 2026-07-01
+    to: 2028-07-01         # may be extended; replaced by normal tariffs when the Customs Data Hub runs
+    note: "Per item based on tariff classification, not quantity: 5 T-shirts pay one €3."
+    sources:
+      - {url: "https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en", type: official, checked: 2026-12-04}
+      - {url: "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en", type: official, checked: 2026-12-04}
+  - id: union_handling_fee
+    name: Union Handling Fee (UHF)
+    amount_eur: 2
+    per: category
+    applies_if: always     # any value; B2C distance sales only (not B2B, not gifts between individuals)
+    from: 2026-11-01
+    to: null
+    note: "Part of the value for VAT. Non-refundable, also on returns."
+    sources:
+      - {url: "https://www.revenue.ie/en/customs/individuals/union-handling-fee/how-the-fee-applies.aspx", type: official, checked: 2026-12-04}
+unconfirmed: []
