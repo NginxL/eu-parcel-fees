@@ -43,6 +43,12 @@ A €20 mug from the UK costs a Belgian customer €36.27 at the door with bpost
 
 The tests reproduce the four worked examples published by Irish Revenue ([How the fee applies](https://www.revenue.ie/en/customs/individuals/union-handling-fee/how-the-fee-applies.aspx)) to the cent.
 
+## Web page
+
+`python -m epf.site _site` builds a static page into `_site/`: a calculator (same rules as `epf/calc.py`, ported to `site/calc.js`), the EU rules, a table of the 27 countries with what applies today and what was repealed or postponed, the carrier fees, and downloads (`countries.csv`, `countries.json`, `site.json`). Each build compares amounts, dates and statuses with `data/snapshot.json`, appends changes to `data/events.json` and writes them to `feed.xml` (RSS).
+
+`calc.js` and `calc.py` must agree to the cent: `tests/fixtures/calc_cases.json` holds 63 cases (60 random ones plus the published examples) computed by Python, and the Node tests check the browser calculator against them. After changing the data or `calc.py`, run `python -m epf.site --cases`.
+
 ## Rules for the data
 
 - `data/eu.yaml` holds the EU-wide rules; `data/countries/<iso>.yaml` one file per country.
@@ -60,6 +66,8 @@ The tests reproduce the four worked examples published by Irish Revenue ([How th
 pip install -r requirements.txt
 python -m pytest -q
 python -m epf.data
+node --test tests/js       # browser calculator vs calc.py
+python -m epf.site _site   # then open _site/index.html through any static server
 ```
 
 ## License

@@ -1,0 +1,2006 @@
+[
+ {
+  "input": {
+   "country": "DE",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "d",
+     "value": 78.46,
+     "vat_rate": 0,
+     "duty_rate": 0
+    },
+    {
+     "category": "b",
+     "value": 5.46,
+     "duty_rate": 0
+    }
+   ],
+   "transport": 7,
+   "carrier": "deutsche-post"
+  },
+  "expected": {
+   "intrinsic_value": "83.92",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "1.70",
+   "import_charges": "1.70",
+   "carrier_fee": "7.50",
+   "at_the_door": "9.20",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 6.9
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "6.90",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "2.98",
+   "import_charges": "5.98",
+   "carrier_fee": "0.00",
+   "at_the_door": "5.98",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "b",
+     "value": 13.26,
+     "duty_rate": 0
+    },
+    {
+     "category": "a",
+     "value": 68.16,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "c",
+     "value": 56.41,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 15
+  },
+  "expected": {
+   "intrinsic_value": "137.83",
+   "duty": "9.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "35.60",
+   "import_charges": "44.60",
+   "carrier_fee": "0.00",
+   "at_the_door": "44.60",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "d",
+     "value": 105.14,
+     "duty_rate": 0
+    },
+    {
+     "category": "a",
+     "value": 61.92,
+     "vat_rate": 9,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "d",
+     "value": 5.67
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "172.73",
+   "duty": "10.89",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "31.71",
+   "import_charges": "42.60",
+   "carrier_fee": "0.00",
+   "at_the_door": "42.60",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "DE",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "d",
+     "value": 9.18,
+     "vat_rate": 9,
+     "duty_rate": 0
+    },
+    {
+     "category": "a",
+     "value": 88.01
+    },
+    {
+     "category": "d",
+     "value": 34.87
+    },
+    {
+     "category": "a",
+     "value": 112.94
+    }
+   ],
+   "transport": 0,
+   "carrier": "deutsche-post"
+  },
+  "expected": {
+   "intrinsic_value": "245.00",
+   "duty": "0.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "42.70",
+   "import_charges": "46.70",
+   "carrier_fee": "7.50",
+   "at_the_door": "54.20",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "d",
+     "value": 47.52,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "d",
+     "value": 66.38
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "113.90",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "4.68",
+   "vat": "24.97",
+   "import_charges": "29.65",
+   "carrier_fee": "0.00",
+   "at_the_door": "29.65",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "DE",
+   "day": "2028-08-01",
+   "lines": [
+    {
+     "category": "b",
+     "value": 18.96,
+     "vat_rate": 5.5
+    },
+    {
+     "category": "a",
+     "value": 58.71,
+     "duty_rate": 0
+    },
+    {
+     "category": "b",
+     "value": 50.85
+    },
+    {
+     "category": "b",
+     "value": 83.17
+    }
+   ],
+   "transport": 15,
+   "carrier": "deutsche-post"
+  },
+  "expected": {
+   "intrinsic_value": "211.69",
+   "duty": "0.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "21.90",
+   "import_charges": "25.90",
+   "carrier_fee": "7.50",
+   "at_the_door": "33.40",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "d",
+     "value": 13.32,
+     "duty_rate": 0
+    },
+    {
+     "category": "b",
+     "value": 53.43,
+     "vat_rate": 0,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "a",
+     "value": 113.92,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "d",
+     "value": 18.68,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 0,
+   "carrier_fee": 10
+  },
+  "expected": {
+   "intrinsic_value": "199.35",
+   "duty": "4.52",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "32.13",
+   "import_charges": "42.65",
+   "carrier_fee": "10.00",
+   "at_the_door": "52.65",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "PL",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "d",
+     "value": 38.11,
+     "vat_rate": 9
+    },
+    {
+     "category": "d",
+     "value": 99.63,
+     "vat_rate": 0,
+     "duty_rate": 12
+    },
+    {
+     "category": "b",
+     "value": 83.12
+    },
+    {
+     "category": "c",
+     "value": 117.44
+    }
+   ],
+   "transport": 12.99
+  },
+  "expected": {
+   "intrinsic_value": "338.30",
+   "duty": "0.00",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "62.01",
+   "import_charges": "68.01",
+   "carrier_fee": "0.00",
+   "at_the_door": "68.01",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "b",
+     "value": 64.38,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "b",
+     "value": 96.92
+    },
+    {
+     "category": "b",
+     "value": 24.79
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "186.09",
+   "duty": "5.16",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "41.21",
+   "import_charges": "46.37",
+   "carrier_fee": "0.00",
+   "at_the_door": "46.37",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "d",
+     "value": 97.22,
+     "duty_rate": 12
+    },
+    {
+     "category": "a",
+     "value": 27.24,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "d",
+     "value": 75.26
+    }
+   ],
+   "transport": 15
+  },
+  "expected": {
+   "intrinsic_value": "199.72",
+   "duty": "22.54",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "48.25",
+   "import_charges": "74.79",
+   "carrier_fee": "0.00",
+   "at_the_door": "74.79",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "d",
+     "value": 94.09,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 15
+  },
+  "expected": {
+   "intrinsic_value": "94.09",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "2.00",
+   "vat": "25.10",
+   "import_charges": "32.10",
+   "carrier_fee": "0.00",
+   "at_the_door": "32.10",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2028-08-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 89.46,
+     "vat_rate": 5.5,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "a",
+     "value": 18.99
+    },
+    {
+     "category": "b",
+     "value": 73.78,
+     "duty_rate": 12
+    },
+    {
+     "category": "b",
+     "value": 66.29,
+     "vat_rate": 0
+    }
+   ],
+   "transport": 15,
+   "carrier_fee": 12.5
+  },
+  "expected": {
+   "intrinsic_value": "248.52",
+   "duty": "19.96",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "45.45",
+   "import_charges": "71.41",
+   "carrier_fee": "12.50",
+   "at_the_door": "83.91",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "b",
+     "value": 99.31,
+     "duty_rate": 12
+    },
+    {
+     "category": "b",
+     "value": 91.88
+    },
+    {
+     "category": "b",
+     "value": 8.25
+    },
+    {
+     "category": "d",
+     "value": 99.43,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 12.99,
+   "carrier_fee": 10
+  },
+  "expected": {
+   "intrinsic_value": "298.87",
+   "duty": "27.57",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "71.28",
+   "import_charges": "98.85",
+   "carrier_fee": "10.00",
+   "at_the_door": "108.85",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "b",
+     "value": 21.51
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "21.51",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "4.68",
+   "vat": "4.52",
+   "import_charges": "9.20",
+   "carrier_fee": "0.00",
+   "at_the_door": "9.20",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "PL",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "a",
+     "value": 30.57
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "30.57",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "8.64",
+   "import_charges": "8.64",
+   "carrier_fee": "0.00",
+   "at_the_door": "8.64",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "c",
+     "value": 73.89
+    },
+    {
+     "category": "c",
+     "value": 54.83,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "c",
+     "value": 110.81,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "b",
+     "value": 50.58,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 0,
+   "carrier_fee": 10
+  },
+  "expected": {
+   "intrinsic_value": "290.11",
+   "duty": "1.37",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "65.01",
+   "import_charges": "70.38",
+   "carrier_fee": "10.00",
+   "at_the_door": "80.38",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 18.01
+    },
+    {
+     "category": "b",
+     "value": 89.86,
+     "vat_rate": 13.5,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 15
+  },
+  "expected": {
+   "intrinsic_value": "107.87",
+   "duty": "6.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "19.82",
+   "import_charges": "25.82",
+   "carrier_fee": "0.00",
+   "at_the_door": "25.82",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 24.29
+    },
+    {
+     "category": "a",
+     "value": 41.22
+    },
+    {
+     "category": "d",
+     "value": 40.45
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "105.96",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "22.25",
+   "import_charges": "22.25",
+   "carrier_fee": "0.00",
+   "at_the_door": "22.25",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "a",
+     "value": 32.6,
+     "vat_rate": 5.5,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 15
+  },
+  "expected": {
+   "intrinsic_value": "32.60",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "2.89",
+   "import_charges": "7.89",
+   "carrier_fee": "0.00",
+   "at_the_door": "7.89",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "b",
+     "value": 64.86,
+     "duty_rate": 12
+    },
+    {
+     "category": "a",
+     "value": 34.21,
+     "duty_rate": 0
+    },
+    {
+     "category": "c",
+     "value": 112.66
+    },
+    {
+     "category": "a",
+     "value": 73.37,
+     "duty_rate": 0
+    }
+   ],
+   "transport": 0,
+   "carrier": "bpost"
+  },
+  "expected": {
+   "intrinsic_value": "285.10",
+   "duty": "7.78",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "71.16",
+   "import_charges": "84.94",
+   "carrier_fee": "40.00",
+   "at_the_door": "124.94",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "a",
+     "value": 63.7,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "c",
+     "value": 7.0,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 3.5,
+   "carrier": "bpost"
+  },
+  "expected": {
+   "intrinsic_value": "70.70",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "20.10",
+   "import_charges": "20.10",
+   "carrier_fee": "21.50",
+   "at_the_door": "41.60",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "a",
+     "value": 119.35,
+     "vat_rate": 0
+    },
+    {
+     "category": "b",
+     "value": 62.19,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "d",
+     "value": 65.96
+    }
+   ],
+   "transport": 15,
+   "carrier": "bpost"
+  },
+  "expected": {
+   "intrinsic_value": "247.50",
+   "duty": "11.36",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "40.64",
+   "import_charges": "58.00",
+   "carrier_fee": "40.00",
+   "at_the_door": "98.00",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "DE",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "b",
+     "value": 49.16,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "a",
+     "value": 9.42,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "58.58",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "11.13",
+   "import_charges": "11.13",
+   "carrier_fee": "0.00",
+   "at_the_door": "11.13",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 6.38,
+     "vat_rate": 9,
+     "duty_rate": 12
+    },
+    {
+     "category": "c",
+     "value": 115.45
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "121.83",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "11.23",
+   "import_charges": "14.23",
+   "carrier_fee": "0.00",
+   "at_the_door": "14.23",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "DE",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "a",
+     "value": 40.9,
+     "vat_rate": 9
+    },
+    {
+     "category": "b",
+     "value": 30.53,
+     "duty_rate": 0
+    }
+   ],
+   "transport": 7,
+   "carrier": "deutsche-post"
+  },
+  "expected": {
+   "intrinsic_value": "71.43",
+   "duty": "6.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "11.31",
+   "import_charges": "17.31",
+   "carrier_fee": "7.50",
+   "at_the_door": "24.81",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "IE",
+   "day": "2028-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 75.93,
+     "vat_rate": 5.5
+    },
+    {
+     "category": "d",
+     "value": 91.95,
+     "duty_rate": 12
+    },
+    {
+     "category": "b",
+     "value": 6.21
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "174.09",
+   "duty": "11.31",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "31.58",
+   "import_charges": "48.89",
+   "carrier_fee": "0.00",
+   "at_the_door": "48.89",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "b",
+     "value": 11.13,
+     "vat_rate": 9
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "11.13",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "2.08",
+   "import_charges": "7.08",
+   "carrier_fee": "0.00",
+   "at_the_door": "7.08",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "IE",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "d",
+     "value": 32.39,
+     "duty_rate": 0
+    },
+    {
+     "category": "a",
+     "value": 89.74
+    }
+   ],
+   "transport": 3.5,
+   "carrier_fee": 12.5
+  },
+  "expected": {
+   "intrinsic_value": "122.13",
+   "duty": "6.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "31.19",
+   "import_charges": "41.19",
+   "carrier_fee": "12.50",
+   "at_the_door": "53.69",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "PL",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "d",
+     "value": 10.13,
+     "duty_rate": 0
+    },
+    {
+     "category": "b",
+     "value": 10.22,
+     "vat_rate": 9
+    },
+    {
+     "category": "c",
+     "value": 74.92,
+     "vat_rate": 13.5,
+     "duty_rate": 12
+    },
+    {
+     "category": "a",
+     "value": 83.37,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "178.64",
+   "duty": "19.41",
+   "uhf": "8.00",
+   "national": "0.00",
+   "vat": "38.70",
+   "import_charges": "66.11",
+   "carrier_fee": "0.00",
+   "at_the_door": "66.11",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "c",
+     "value": 117.4,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "a",
+     "value": 98.57,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 3.5
+  },
+  "expected": {
+   "intrinsic_value": "215.97",
+   "duty": "32.18",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "56.24",
+   "import_charges": "92.42",
+   "carrier_fee": "0.00",
+   "at_the_door": "92.42",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "a",
+     "value": 17.87
+    }
+   ],
+   "transport": 12.99
+  },
+  "expected": {
+   "intrinsic_value": "17.87",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "6.77",
+   "import_charges": "9.77",
+   "carrier_fee": "0.00",
+   "at_the_door": "9.77",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 28.53,
+     "duty_rate": 0
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "28.53",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "6.62",
+   "import_charges": "9.62",
+   "carrier_fee": "0.00",
+   "at_the_door": "9.62",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "b",
+     "value": 50.53,
+     "duty_rate": 12
+    },
+    {
+     "category": "a",
+     "value": 39.62,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "a",
+     "value": 108.29,
+     "duty_rate": 16.9
+    }
+   ],
+   "transport": 12.99,
+   "carrier_fee": 10
+  },
+  "expected": {
+   "intrinsic_value": "198.44",
+   "duty": "11.01",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "47.55",
+   "import_charges": "62.56",
+   "carrier_fee": "10.00",
+   "at_the_door": "72.56",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 13.1,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 5,
+   "carrier": "bpost"
+  },
+  "expected": {
+   "intrinsic_value": "13.10",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "8.95",
+   "import_charges": "11.95",
+   "carrier_fee": "21.50",
+   "at_the_door": "33.45",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 106.23
+    },
+    {
+     "category": "b",
+     "value": 86.63,
+     "vat_rate": 13.5,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "c",
+     "value": 58.78
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "251.64",
+   "duty": "2.40",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "46.27",
+   "import_charges": "48.67",
+   "carrier_fee": "0.00",
+   "at_the_door": "48.67",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "c",
+     "value": 88.94,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "c",
+     "value": 58.5,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "a",
+     "value": 25.74,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "173.18",
+   "duty": "4.81",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "39.27",
+   "import_charges": "48.08",
+   "carrier_fee": "0.00",
+   "at_the_door": "48.08",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2028-08-01",
+   "lines": [
+    {
+     "category": "b",
+     "value": 11.8,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "c",
+     "value": 31.74
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "43.54",
+   "duty": "0.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "11.45",
+   "import_charges": "15.45",
+   "carrier_fee": "0.00",
+   "at_the_door": "15.45",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 41.25,
+     "vat_rate": 9
+    },
+    {
+     "category": "c",
+     "value": 15.98
+    },
+    {
+     "category": "b",
+     "value": 12.02,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "d",
+     "value": 114.52
+    }
+   ],
+   "transport": 3.5,
+   "carrier_fee": 12.5
+  },
+  "expected": {
+   "intrinsic_value": "183.77",
+   "duty": "2.23",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "31.48",
+   "import_charges": "33.71",
+   "carrier_fee": "12.50",
+   "at_the_door": "46.21",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "PL",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "a",
+     "value": 9.7
+    },
+    {
+     "category": "d",
+     "value": 116.7,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "b",
+     "value": 63.16
+    },
+    {
+     "category": "d",
+     "value": 11.12,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 12.99
+  },
+  "expected": {
+   "intrinsic_value": "200.68",
+   "duty": "3.57",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "49.97",
+   "import_charges": "53.54",
+   "carrier_fee": "0.00",
+   "at_the_door": "53.54",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "c",
+     "value": 63.86
+    },
+    {
+     "category": "a",
+     "value": 9.37
+    }
+   ],
+   "transport": 5,
+   "carrier": "bpost"
+  },
+  "expected": {
+   "intrinsic_value": "73.23",
+   "duty": "6.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "23.04",
+   "import_charges": "33.04",
+   "carrier_fee": "21.50",
+   "at_the_door": "54.54",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "IE",
+   "day": "2028-08-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 34.15
+    },
+    {
+     "category": "b",
+     "value": 57.56,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "c",
+     "value": 7.58,
+     "vat_rate": 13.5,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 7,
+   "carrier_fee": 5
+  },
+  "expected": {
+   "intrinsic_value": "99.29",
+   "duty": "0.00",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "24.70",
+   "import_charges": "30.70",
+   "carrier_fee": "5.00",
+   "at_the_door": "35.70",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "DE",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "c",
+     "value": 82.23,
+     "vat_rate": 9
+    },
+    {
+     "category": "a",
+     "value": 25.42,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "b",
+     "value": 56.35
+    },
+    {
+     "category": "a",
+     "value": 114.28,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 7,
+   "carrier_fee": 12.5
+  },
+  "expected": {
+   "intrinsic_value": "278.28",
+   "duty": "3.83",
+   "uhf": "6.00",
+   "national": "0.00",
+   "vat": "47.41",
+   "import_charges": "57.24",
+   "carrier_fee": "12.50",
+   "at_the_door": "69.74",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "a",
+     "value": 26.34,
+     "duty_rate": 0
+    },
+    {
+     "category": "a",
+     "value": 22.91
+    },
+    {
+     "category": "c",
+     "value": 88.19
+    },
+    {
+     "category": "c",
+     "value": 23.69
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "161.13",
+   "duty": "0.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "34.68",
+   "import_charges": "38.68",
+   "carrier_fee": "0.00",
+   "at_the_door": "38.68",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 53.65,
+     "vat_rate": 0,
+     "duty_rate": 12
+    },
+    {
+     "category": "d",
+     "value": 114.71,
+     "vat_rate": 5.5,
+     "duty_rate": 12
+    },
+    {
+     "category": "d",
+     "value": 11.44,
+     "duty_rate": 16.9
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "179.80",
+   "duty": "22.18",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "7.92",
+   "import_charges": "30.10",
+   "carrier_fee": "0.00",
+   "at_the_door": "30.10",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "PL",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 30.51,
+     "duty_rate": 16.9
+    }
+   ],
+   "transport": 7,
+   "carrier_fee": 5
+  },
+  "expected": {
+   "intrinsic_value": "30.51",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "8.63",
+   "import_charges": "8.63",
+   "carrier_fee": "5.00",
+   "at_the_door": "13.63",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "a",
+     "value": 107.93,
+     "duty_rate": 0
+    },
+    {
+     "category": "c",
+     "value": 89.83
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "197.76",
+   "duty": "0.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "42.37",
+   "import_charges": "46.37",
+   "carrier_fee": "0.00",
+   "at_the_door": "46.37",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "b",
+     "value": 13.76,
+     "duty_rate": 16.9
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "13.76",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "5.67",
+   "import_charges": "10.67",
+   "carrier_fee": "0.00",
+   "at_the_door": "10.67",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "b",
+     "value": 2.04,
+     "duty_rate": 2.7
+    },
+    {
+     "category": "b",
+     "value": 40.01,
+     "duty_rate": 0
+    },
+    {
+     "category": "b",
+     "value": 47.61,
+     "vat_rate": 13.5,
+     "duty_rate": 0
+    },
+    {
+     "category": "d",
+     "value": 66.76
+    }
+   ],
+   "transport": 0,
+   "carrier_fee": 5
+  },
+  "expected": {
+   "intrinsic_value": "156.42",
+   "duty": "2.42",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "33.36",
+   "import_charges": "35.78",
+   "carrier_fee": "5.00",
+   "at_the_door": "40.78",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 60.32,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "60.32",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "14.06",
+   "import_charges": "17.06",
+   "carrier_fee": "0.00",
+   "at_the_door": "17.06",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 35.96,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 7,
+   "carrier_fee": 5
+  },
+  "expected": {
+   "intrinsic_value": "35.96",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "9.19",
+   "import_charges": "12.19",
+   "carrier_fee": "5.00",
+   "at_the_door": "17.19",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2028-08-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 106.22,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "c",
+     "value": 119.1,
+     "duty_rate": 0
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "225.32",
+   "duty": "39.26",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "54.72",
+   "import_charges": "95.98",
+   "carrier_fee": "0.00",
+   "at_the_door": "95.98",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IT",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "d",
+     "value": 106.06,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 5,
+   "carrier_fee": 5
+  },
+  "expected": {
+   "intrinsic_value": "106.06",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "24.43",
+   "import_charges": "24.43",
+   "carrier_fee": "5.00",
+   "at_the_door": "29.43",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "a",
+     "value": 45.3,
+     "duty_rate": 12
+    },
+    {
+     "category": "a",
+     "value": 13.59
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "58.89",
+   "duty": "3.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "12.38",
+   "import_charges": "15.38",
+   "carrier_fee": "0.00",
+   "at_the_door": "15.38",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "b",
+     "value": 119.98,
+     "vat_rate": 5.5
+    }
+   ],
+   "transport": 7
+  },
+  "expected": {
+   "intrinsic_value": "119.98",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "7.26",
+   "import_charges": "12.26",
+   "carrier_fee": "0.00",
+   "at_the_door": "12.26",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "RO",
+   "day": "2026-12-04",
+   "lines": [
+    {
+     "category": "a",
+     "value": 25.21
+    },
+    {
+     "category": "a",
+     "value": 49.57
+    },
+    {
+     "category": "b",
+     "value": 77.06,
+     "vat_rate": 5.5,
+     "duty_rate": 12
+    }
+   ],
+   "transport": 5
+  },
+  "expected": {
+   "intrinsic_value": "151.84",
+   "duty": "9.55",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "21.66",
+   "import_charges": "35.21",
+   "carrier_fee": "0.00",
+   "at_the_door": "35.21",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-11-15",
+   "lines": [
+    {
+     "category": "c",
+     "value": 89.7,
+     "duty_rate": 0
+    }
+   ],
+   "transport": 15,
+   "carrier_fee": 12.5
+  },
+  "expected": {
+   "intrinsic_value": "89.70",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "23.04",
+   "import_charges": "28.04",
+   "carrier_fee": "12.50",
+   "at_the_door": "40.54",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-08-01",
+   "lines": [
+    {
+     "category": "a",
+     "value": 52.67,
+     "vat_rate": 0
+    },
+    {
+     "category": "d",
+     "value": 69.76
+    }
+   ],
+   "transport": 0,
+   "carrier_fee": 5
+  },
+  "expected": {
+   "intrinsic_value": "122.43",
+   "duty": "6.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "15.28",
+   "import_charges": "21.28",
+   "carrier_fee": "5.00",
+   "at_the_door": "26.28",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "NL",
+   "day": "2026-06-01",
+   "lines": [
+    {
+     "category": "c",
+     "value": 88.73,
+     "vat_rate": 9,
+     "duty_rate": 2.7
+    }
+   ],
+   "transport": 0
+  },
+  "expected": {
+   "intrinsic_value": "88.73",
+   "duty": "0.00",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "7.99",
+   "import_charges": "7.99",
+   "carrier_fee": "0.00",
+   "at_the_door": "7.99",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "FR",
+   "day": "2026-02-10",
+   "lines": [
+    {
+     "category": "b",
+     "value": 100.64,
+     "vat_rate": 13.5,
+     "duty_rate": 16.9
+    },
+    {
+     "category": "a",
+     "value": 108.6
+    },
+    {
+     "category": "b",
+     "value": 77.2
+    }
+   ],
+   "transport": 3.5
+  },
+  "expected": {
+   "intrinsic_value": "286.44",
+   "duty": "30.35",
+   "uhf": "0.00",
+   "national": "0.00",
+   "vat": "50.41",
+   "import_charges": "80.76",
+   "carrier_fee": "0.00",
+   "at_the_door": "80.76",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IE",
+   "day": "2026-11-15",
+   "transport": 15,
+   "carrier_fee": 10,
+   "lines": [
+    {
+     "category": "jeans",
+     "value": 150,
+     "duty_rate": 12
+    },
+    {
+     "category": "runners",
+     "value": 100,
+     "duty_rate": 16.9
+    }
+   ]
+  },
+  "expected": {
+   "intrinsic_value": "250.00",
+   "duty": "37.07",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "70.40",
+   "import_charges": "111.47",
+   "carrier_fee": "10.00",
+   "at_the_door": "121.47",
+   "low_value": false
+  }
+ },
+ {
+  "input": {
+   "country": "IE",
+   "day": "2026-11-15",
+   "transport": 5,
+   "lines": [
+    {
+     "category": "jumper",
+     "value": 15
+    },
+    {
+     "category": "jumper",
+     "value": 15
+    },
+    {
+     "category": "backpack",
+     "value": 10
+    }
+   ]
+  },
+  "expected": {
+   "intrinsic_value": "40.00",
+   "duty": "6.00",
+   "uhf": "4.00",
+   "national": "0.00",
+   "vat": "12.65",
+   "import_charges": "22.65",
+   "carrier_fee": "0.00",
+   "at_the_door": "22.65",
+   "low_value": true
+  }
+ },
+ {
+  "input": {
+   "country": "BE",
+   "day": "2026-12-04",
+   "transport": 0,
+   "carrier": "bpost",
+   "lines": [
+    {
+     "category": "mug",
+     "value": 20
+    }
+   ]
+  },
+  "expected": {
+   "intrinsic_value": "20.00",
+   "duty": "3.00",
+   "uhf": "2.00",
+   "national": "0.00",
+   "vat": "9.77",
+   "import_charges": "14.77",
+   "carrier_fee": "21.50",
+   "at_the_door": "36.27",
+   "low_value": true
+  }
+ }
+]

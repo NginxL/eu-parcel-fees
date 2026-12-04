@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU parcel fees: what a small parcel from outside the EU pays at the door</title>
+<meta name="description" content="The €3 EU duty, the €2 handling fee, national fees, VAT and carrier fees on parcels from the UK, US or Switzerland to EU customers, country by country, with official sources and a calculator.">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="EU parcel fees: changes" href="feed.xml">
+</head>
+<body>
+<header>
+  <h1>EU parcel fees</h1>
+  <p>What a parcel sent from outside the EU (UK, US, Switzerland, Norway…) to an EU consumer pays on import, country by country. Every figure links to an official source and has a check date.</p>
+  <p class="warn"><strong>Data with sources, not customs advice.</strong> National fees have been postponed and repealed several times this year. Open the source before you rely on a number.</p>
+</header>
+
+<main>
+<section id="calculator">
+  <h2>Calculator</h2>
+  <form id="calc" autocomplete="off">
+    <div class="row">
+      <label>Destination country <select id="country"></select></label>
+      <label>Date of import <input type="date" id="day"></label>
+      <label>Shipping charged (€) <input type="number" id="transport" min="0" step="0.01" value="0"></label>
+    </div>
+    <fieldset>
+      <legend>Items</legend>
+      <p class="hint">Use the same "kind" for items with the same tariff classification: five T-shirts are one kind and pay one €3 and one €2. Leave VAT empty for the standard rate. Duty % is only used above €150.</p>
+      <table id="lines">
+        <thead><tr><th>Kind</th><th>Value (€)</th><th>VAT %</th><th>Duty % (&gt;150 €)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" id="add">Add item</button>
+    </fieldset>
+    <div class="row">
+      <label>Carrier fee
+        <select id="carrier"></select>
+      </label>
+      <label id="customwrap" hidden>Fee you were charged (€) <input type="number" id="customfee" min="0" step="0.01" value="0"></label>
+    </div>
+  </form>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="eu">
+  <h2>EU-wide charges</h2>
+  <div id="eurules"></div>
+</section>
+
+<section id="countries">
+  <h2>The 27 countries</h2>
+  <p class="hint">"Skeleton" means only the VAT rate has been checked so far; national fees there are not researched yet. Corrections with an official source are welcome on <a href="https://github.com/jesusborobia3/eu-parcel-fees">GitHub</a>.</p>
+  <label>Show <select id="filter">
+    <option value="all">all countries</option>
+    <option value="fee">with a national fee today</option>
+    <option value="history">with a national fee, past or present</option>
+    <option value="carrier">with a published carrier fee</option>
+    <option value="partial">researched (not skeleton)</option>
+  </select></label>
+  <table id="table">
+    <thead><tr><th>Country</th><th>VAT</th><th>National fee today</th><th>Past or pending</th><th>Carrier fees</th><th>Coverage</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="details"></div>
+</section>
+
+<section id="carriers">
+  <h2>Carrier clearance fees</h2>
+  <p class="hint">Only fees the carrier publishes on its own site. Royal Mail and PostNord block scripts, so their figures are listed as unconfirmed and never used in the calculator.</p>
+  <div id="carrierlist"></div>
+</section>
+
+<section id="changes">
+  <h2>Recent changes</h2>
+  <ul id="events"></ul>
+  <p>Follow changes by <a href="feed.xml">RSS</a>. Download the data: <a href="countries.csv">countries.csv</a> · <a href="countries.json">countries.json</a> · <a href="site.json">site.json</a> (everything).</p>
+</section>
+</main>
+
+<footer>
+  <p>Data checked on <span id="generated"></span>. Code MIT, data CC BY 4.0. <a href="https://github.com/jesusborobia3/eu-parcel-fees">Source and corrections</a>.</p>
+</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
