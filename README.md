@@ -15,7 +15,8 @@ What a small parcel sent from outside the EU (UK, US, Switzerland, Norway…) to
   - **Deutsche Post** (DE): €7.50 per parcel when it has to collect import charges, VAT included ([source](https://www.deutschepost.de/de/hilfe-kundenservice/post-international/zollinformation/fragen-zu-kosten.html));
   - **bpost** (BE): €21.50 up to €150 and €40 above, from 1 Jan 2026. bpost adds the fee to the import VAT base, so you also pay 21 % VAT on it ([source](https://www.bpost.be/en/faq/how-are-import-costs-calculated));
   - **An Post** (IE): €6.95 since 3 Feb 2026 ([source](https://www.anpost.com/customs));
-  - not published or not readable by a script: Poste Italiane, PostNL, Correos, La Poste, PostNord, Royal Mail PDDP (listed under `gaps` and `unconfirmed`).
+  - **Correos** (ES): €2.99 online/in the app, or €6.05–16.76 at an office or to the carrier depending on value, including IVA ([2026 tariffs, PDF p. 36](https://www.correos.es/content/dam/correos/documentos/atc/tarifas/2026/Tarifas_Correos_2026_Peninsula_y_Baleares.pdf));
+  - not published or not readable by a script: Poste Italiane, PostNL, La Poste, PostNord, Royal Mail PDDP (listed under `gaps` and `unconfirmed`).
 
 "Distinct item" means distinct tariff classification: five T-shirts pay one €3 and one €2.
 

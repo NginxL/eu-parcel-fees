@@ -76,6 +76,59 @@ carriers:
     expect: ["6.95"]
     checked: 2026-12-04
 
+- id: correos-online
+  name: Correos (payment through Mi Oficina or the app)
+  country: ES
+  fee_name: Gestión de la importación de envíos de bajo valor
+  applies_if: import_charges_due
+  vat: included
+  from: null
+  to: null
+  tiers:
+  - value_max_eur: 150
+    amount_eur: 2.99
+  - amount_eur: 0
+  note: >-
+    PDF page 36 lists a €2.47 tariff plus €0.52 IVA (€2.99 PVP) for every value band up to €150
+    when payment is made through Correos' website or app. The reduced online price is unavailable
+    after the item reaches the delivery unit, is announced or available for collection, or when
+    customs orders a physical/document inspection. The zero tier above €150 only says this
+    low-value handling fee does not apply; separate DUA/customs management is not modeled.
+  source:
+    url: https://www.correos.es/content/dam/correos/documentos/atc/tarifas/2026/Tarifas_Correos_2026_Peninsula_y_Baleares.pdf
+    type: official
+    expect: ["Gestión de la importación de envíos de bajo valor", "2,99"]
+    checked: 2026-12-05
+
+- id: correos-office
+  name: Correos (payment at an office or to the carrier)
+  country: ES
+  fee_name: Gestión de la importación de envíos de bajo valor
+  applies_if: import_charges_due
+  vat: included
+  from: null
+  to: null
+  tiers:
+  - value_max_eur: 25
+    amount_eur: 6.05
+  - value_max_eur: 50
+    amount_eur: 9.24
+  - value_max_eur: 100
+    amount_eur: 13.52
+  - value_max_eur: 150
+    amount_eur: 16.76
+  - amount_eur: 0
+  note: >-
+    PDF page 36 gives PVP amounts including IVA: €5.00 + €1.05 = €6.05 up to €25;
+    €7.64 + €1.60 = €9.24 up to €50; €11.17 + €2.35 = €13.52 up to €100; and
+    €13.85 + €2.91 = €16.76 up to €150. The zero tier above €150 only says this low-value
+    handling fee does not apply; separate DUA/customs management is not modeled.
+  source:
+    url: https://www.correos.es/content/dam/correos/documentos/atc/tarifas/2026/Tarifas_Correos_2026_Peninsula_y_Baleares.pdf
+    type: official
+    expect: ["Gestión de la importación de envíos de bajo valor", "16,76"]
+    checked: 2026-12-05
+
 unconfirmed:
 - claim: >-
     Royal Mail PDDP (UK sender pays EU duty, UHF and VAT up front) adds a handling fee of GBP 1 per
@@ -100,9 +153,6 @@ gaps:
   why: The calculation page timed out from our runner; the amount was not read.
   url: https://www.postnl.nl/klantenservice/inklaringskosten/berekenen/
   linkcheck: browser_only
-- carrier: Correos (ES)
-  why: The page names the fee ("Gestión de la importación de envíos de escaso valor") but sends you to the general tariffs for the amount.
-  url: https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue
 - carrier: La Poste / Colissimo (FR)
   why: No published amount found on laposte.fr.
   url: https://www.laposte.fr/conseils-pratiques/comment-payer-frais-de-douane-colis-international

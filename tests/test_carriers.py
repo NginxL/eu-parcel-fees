@@ -65,6 +65,28 @@ def test_an_post_unknown_vat_adds_fee_only():
     assert r.vat == D("5.75") and r.at_the_door == D("17.70")
 
 
+def test_correos_online_and_office_tiers():
+    online = K["correos-online"]
+    assert carrier_fee(online, 25, DEC4, True) == D("2.99")
+    assert carrier_fee(online, 150, DEC4, True) == D("2.99")
+    assert carrier_fee(online, 150.01, DEC4, True) == 0
+
+    office = K["correos-office"]
+    assert carrier_fee(office, 25, DEC4, True) == D("6.05")
+    assert carrier_fee(office, 25.01, DEC4, True) == D("9.24")
+    assert carrier_fee(office, 50.01, DEC4, True) == D("13.52")
+    assert carrier_fee(office, 100.01, DEC4, True) == D("16.76")
+    assert carrier_fee(office, 150, DEC4, True) == D("16.76")
+    assert carrier_fee(office, 150.01, DEC4, True) == 0
+
+
+def test_correos_published_price_includes_iva_and_is_not_added_to_vat_base():
+    r = calculate([Line("mug", 20)], 0, C["ES"], EU, DEC4, carrier=K["correos-online"])
+    assert r.vat == D("5.25")
+    assert r.carrier_fee == D("2.99")
+    assert r.import_charges == D("10.25") and r.at_the_door == D("13.24")
+
+
 def test_not_both_fee_and_carrier():
     with pytest.raises(ValueError):
         calculate([Line("mug", 20)], 0, C["IE"], EU, DEC4, carrier_fee=1, carrier=K["an-post"])
