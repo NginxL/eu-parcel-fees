@@ -1,0 +1,17 @@
+country: SK
+name: Slovakia
+updated: 2026-12-04
+coverage: skeleton
+national_fees: []
+unconfirmed: []
+gaps:
+- National fees on low-value parcels not researched yet.
+- Carrier clearance fees.
+vat:
+  standard: 23
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
+  note: Reduced rates exist; pass the rate per item if yours is not the standard one.

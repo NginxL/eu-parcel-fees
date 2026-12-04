@@ -1,0 +1,27 @@
+country: BE
+name: Belgium
+updated: 2026-12-04
+coverage: partial
+national_fees: []
+national_fees_note: No national fee found in force. The €2 fee announced in the federal budget (Nov 2025) was reported
+  as dropped in favour of the EU measures; no official text found yet.
+unconfirmed:
+- claim: Belgium dropped its planned national €2 fee on small non-EU parcels.
+  source:
+    url: https://econostrum.info/belgique/belgique-abandonne-taxe-sur-colis/
+    type: press
+- claim: Same, described as cancelled by the Belgian chartered accountants' institute blog.
+  source:
+    url: https://blog.oeccbb.be/fr/article/petits-colis-hors-ue-une-nouvelle-fiscalite-en-construction/29455
+    type: press
+gaps:
+- Official confirmation (SPF Finances / AGD&A) that the national fee was withdrawn.
+- Carrier clearance fees (bpost, DHL, UPS).
+vat:
+  standard: 21
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
+  note: Reduced rates exist; pass the rate per item if yours is not the standard one.

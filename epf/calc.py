@@ -4,7 +4,8 @@ Follows the worked examples on revenue.ie (Union Handling Fee pages):
 - intrinsic value (goods only, no transport) <= threshold: flat duty per distinct category;
 - above the threshold: normal duty rate per line on (line value + share of transport);
 - UHF per distinct category whatever the value;
-- VAT on goods + transport + duty + UHF (+ national fees flagged as in the VAT base);
+- VAT on goods + transport + duty + UHF (national fees are kept out of the VAT base);
+- national fees count only between their from and to dates, whatever the status says today;
 - the carrier's own clearance fee is outside import charges.
 Transport is split equally between distinct lines, as in revenue.ie example 1.
 """
@@ -13,6 +14,8 @@ from __future__ import annotations
 import datetime as dt
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
+
+from .data import COUNTED
 
 
 def _d(x) -> Decimal:
@@ -109,7 +112,7 @@ def calculate(lines: list[Line], transport: float, country: dict, eu: dict,
 
     national = Decimal(0)
     for f in country.get("national_fees") or []:
-        if not _active(f, day) or f.get("status") != "in_force":
+        if f.get("status") not in COUNTED or not _active(f, day):
             continue
         if f["applies_if"] == "intrinsic_value_le_threshold" and not low:
             continue

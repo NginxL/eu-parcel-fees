@@ -1,0 +1,26 @@
+country: NL
+name: Netherlands
+updated: 2026-12-04
+coverage: partial
+national_fees: []
+national_fees_note: No national fee in force. The government page on the €2 charge from 1 Nov 2026 describes only
+  the EU handling fee ("Europese toeslag", € 2 per productgroep).
+customs_source:
+  url: https://rijksoverheid.nl/actueel/nieuws/2026/09/22/europese-toeslag-van-euro-2-voor-pakketjes-van-buiten-de-eu
+  type: official
+  checked: 2026-12-04
+unconfirmed:
+- claim: A national €2 handling fee was proposed in 2025 and postponed 'until further notice' on 13 Jan 2026.
+  source:
+    url: https://www.sra.nl/nieuws/259001/2026/03/nog-geen-nationale-handling-fee-in-nederland
+    type: press
+gaps:
+- Carrier clearance fees (PostNL, DHL, UPS).
+vat:
+  standard: 21
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
+  note: Reduced rates exist; pass the rate per item if yours is not the standard one.

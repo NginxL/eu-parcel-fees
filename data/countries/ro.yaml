@@ -1,0 +1,37 @@
+country: RO
+name: Romania
+updated: 2026-12-04
+coverage: partial
+national_fees:
+- name: Taxa logistică (logistics fee on non-EU parcels)
+  amount_eur: 4.68
+  amount_local: 25
+  currency: RON
+  fx: 25 RON at the ECB reference rate of 3 Dec 2026 (5.342 RON/EUR)
+  per: parcel
+  applies_if: intrinsic_value_le_threshold
+  status: ended
+  from: 2026-01-01
+  to: 2026-11-01
+  note: Law 239/2025 art. XXII, repealed from 1 Nov 2026 by OUG 43/2026 art. XIX-XX (Monitorul Oficial 915 of 30
+    Oct 2026). Not due on parcels delivered from 1 Nov 2026; amounts collected for those must be refunded within
+    30 days.
+  source:
+    url: https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf
+    type: official
+    checked: 2026-12-04
+  sources_extra:
+  - url: https://static.anaf.ro/static/10/Anaf/legislatie/L_239_2025.pdf
+    type: official
+    checked: 2026-12-04
+unconfirmed: []
+gaps:
+- Carrier clearance fees (Poșta Română, Cargus, Fan Courier).
+vat:
+  standard: 21
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
+  note: Reduced rates exist; pass the rate per item if yours is not the standard one.

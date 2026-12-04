@@ -4,8 +4,13 @@ What a small parcel sent from outside the EU (UK, US, Switzerland, Norway…) to
 
 - the temporary **€3 customs duty** per distinct item on parcels up to €150 (1 Jul 2026 – 1 Jul 2028);
 - the **€2 Union Handling Fee** per distinct item, any value (from 1 Nov 2026);
-- **national fees** on low-value parcels (Romania, Italy… — in progress);
-- import **VAT**, which also applies to the duty and the handling fee;
+- **national fees** on low-value parcels. As of 4 Dec 2026:
+  - **Italy**: €2 per parcel up to €150, collected since **1 Dec 2026** after three postponements ([ADM notice](https://www.adm.gov.it/portale/en/avvisi-relazionioperatori-dogane));
+  - **Romania**: 25 lei per parcel from 1 Jan 2026, **repealed from 1 Nov 2026** (OUG 43/2026);
+  - **France**: €2 per parcel from March 2026, **repealed on 1 Jul 2026** ([douane.gouv.fr](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne));
+  - **Netherlands** and **Belgium**: national fees were proposed and are not in force (press sources only, kept under `unconfirmed`);
+  - the other 21 countries are not researched yet (`coverage: skeleton`);
+- import **VAT** at the standard rate of each of the 27 (from the Commission's [Your Europe table](https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm)), which also applies to the duty and the handling fee;
 - the **carrier's own clearance fee** (in progress).
 
 "Distinct item" means distinct tariff classification: five T-shirts pay one €3 and one €2.
@@ -32,7 +37,10 @@ The tests reproduce the four worked examples published by Irish Revenue ([How th
 - `data/eu.yaml` holds the EU-wide rules; `data/countries/<iso>.yaml` one file per country.
 - Any amount, rate or date shown as data needs an **official** source (EU institution, national customs, tax authority, official gazette, or the carrier's own rate page).
 - Figures from blogs, consultancies or software vendors go under `unconfirmed` and are never used in the calculator.
-- A national fee has a `status`: `in_force`, `scheduled`, `postponed`, `withdrawn` or `ended`. Only `in_force` fees are counted.
+- A national fee has a `status`: `in_force`, `scheduled`, `postponed`, `withdrawn` or `ended`. `in_force`, `scheduled` and `ended` fees are counted only between their `from` and `to` dates, so a calculation for a past date gives what applied that day; `postponed` and `withdrawn` are never counted. An `ended` fee needs a `to` date.
+- Amounts in another currency keep `amount_local`, `currency` and `fx` (the ECB reference rate and its date) next to `amount_eur`.
+- National fees are kept out of the VAT base until an official source says otherwise.
+- VAT rates: `python -m epf.vat <saved page> --write` updates every country from the Your Europe table (the page shows its own "Last checked" date, stored as `page_last_checked`).
 - `python -m epf.data` rejects files that break these rules (CI runs it).
 
 ## Development

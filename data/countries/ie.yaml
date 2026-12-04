@@ -5,10 +5,17 @@ coverage: partial
 vat:
   standard: 23
   note: Reduced and zero rates exist (e.g. children's clothing 0 %); pass the rate per item.
-  source: {url: "https://www.revenue.ie/en/customs/individuals/union-handling-fee/how-the-fee-applies.aspx", type: official, checked: 2026-12-04}
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
 national_fees: []
 national_fees_note: No national fee on low-value parcels found on revenue.ie.
-customs_source: {url: "https://www.revenue.ie/en/customs/individuals/union-handling-fee/index.aspx", type: official, checked: 2026-12-04}
+customs_source:
+  url: https://www.revenue.ie/en/customs/individuals/union-handling-fee/index.aspx
+  type: official
+  checked: 2026-12-04
 unconfirmed: []
 gaps:
-  - Carrier clearance fees (An Post, DHL, UPS, Royal Mail DDP 50p to Ireland).
+- Carrier clearance fees (An Post, DHL, UPS, Royal Mail DDP 50p to Ireland).

@@ -13,6 +13,7 @@ DATA = ROOT / "data"
 PERS = {"parcel", "category"}
 APPLIES = {"always", "intrinsic_value_le_threshold"}
 STATUSES = {"in_force", "scheduled", "postponed", "withdrawn", "ended"}
+COUNTED = {"in_force", "scheduled", "ended"}  # counted only between from and to
 EU27 = {
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
     "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
@@ -98,7 +99,15 @@ def validate_country(d: dict, fname: str = "?") -> dict:
             raise DataError(f"{fw}: status must be one of {sorted(STATUSES)}")
         f["from"] = _date(f.get("from"), fw + ".from")
         f["to"] = _date(f.get("to"), fw + ".to")
+        if f["status"] in COUNTED and f["from"] is None:
+            raise DataError(f"{fw}: from is required for status {f['status']}")
+        if f["status"] == "ended" and f["to"] is None:
+            raise DataError(f"{fw}: an ended fee needs a to date")
+        if "amount_local" in f and not (f.get("currency") and f.get("fx")):
+            raise DataError(f"{fw}: amount_local needs currency and fx (rate and date used)")
         _official(f.get("source"), fw + ".source")
+        for j, s in enumerate(f.get("sources_extra") or []):
+            _official(s, f"{fw}.sources_extra[{j}]")
     for i, u in enumerate(d.get("unconfirmed") or []):
         if not u.get("claim") or not str((u.get("source") or {}).get("url", "")).startswith("https://"):
             raise DataError(f"{w}.unconfirmed[{i}]: claim and source url required")

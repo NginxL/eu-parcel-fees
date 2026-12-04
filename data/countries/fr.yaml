@@ -1,0 +1,33 @@
+country: FR
+name: France
+updated: 2026-12-04
+coverage: partial
+national_fees:
+- name: Taxe française de 2 € sur les petits colis
+  amount_eur: 2
+  per: parcel
+  applies_if: intrinsic_value_le_threshold
+  status: ended
+  from: 2026-03-01
+  to: 2026-07-01
+  note: 'douane.gouv.fr: "instaurée en mars 2026, a été abrogée le 1er juillet 2026". The page gives the month,
+    not the day (1 March assumed), and calls it a tax "sur les petits colis" (per parcel).'
+  source:
+    url: https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne
+    type: official
+    checked: 2026-12-04
+unconfirmed: []
+customs_source:
+  url: https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne
+  type: official
+  checked: 2026-12-04
+gaps:
+- Carrier clearance fees (La Poste/Colissimo, DHL, UPS).
+vat:
+  standard: 20
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
+  note: Reduced rates exist; pass the rate per item if yours is not the standard one.

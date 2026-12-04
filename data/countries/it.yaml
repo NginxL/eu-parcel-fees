@@ -1,0 +1,39 @@
+country: IT
+name: Italy
+updated: 2026-12-04
+coverage: partial
+national_fees:
+- name: Contributo amministrativo sulle spedizioni di modico valore
+  amount_eur: 2
+  per: parcel
+  applies_if: intrinsic_value_le_threshold
+  status: in_force
+  from: 2026-12-01
+  to: null
+  note: Law 199/2025 art. 1(126-128). Start postponed three times (1 Jul, 1 Oct, then 1 Dec 2026 by DL 162/2026
+    art. 4). Charged to the declarant (courier/forwarder), who usually passes it on. Adds to the EU €3 duty and
+    €2 UHF.
+  source:
+    url: https://www.adm.gov.it/portale/documents/20182/6262318/Avviso+differimento+contributo+nazionale+al+1dic2026.pdf/079c8120-f8cb-90d2-e665-14e088a3c24a?t=1790177044981
+    type: official
+    checked: 2026-12-04
+unconfirmed:
+- claim: Whether the €2 contribution is part of the VAT base. ADM circular 4/2026 calls it an administrative contribution
+    distinct from duty; not counted in VAT here.
+  source:
+    url: https://www.edotto.com/articolo/tassa-sui-piccoli-pacchi-natura-ambito-di-applicazione-e-altre-novita
+    type: press
+customs_source:
+  url: https://www.adm.gov.it/portale/en/avvisi-relazionioperatori-dogane
+  type: official
+  checked: 2026-12-04
+gaps:
+- Carrier clearance fees (Poste Italiane, DHL, UPS).
+vat:
+  standard: 22
+  source:
+    url: https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm
+    type: official
+    checked: 2026-12-04
+    page_last_checked: 2026-07-13
+  note: Reduced rates exist; pass the rate per item if yours is not the standard one.
