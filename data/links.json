@@ -1,0 +1,160 @@
+{
+ "https://blog.oeccbb.be/fr/article/petits-colis-hors-ue-une-nouvelle-fiscalite-en-construction/29455": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://econostrum.info/belgique/belgique-abandonne-taxe-sur-colis/": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://hurbra.se/?p=23044": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://rijksoverheid.nl/actueel/nieuws/2026/09/22/europese-toeslag-van-euro-2-voor-pakketjes-van-buiten-de-eu": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://static.anaf.ro/static/10/Anaf/legislatie/L_239_2025.pdf": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": true,
+  "sha256": "376bcec34439ffc37f2e74a83d12f828eab1ba6471e772ec6ce12dc2981ccd08",
+  "status": 200
+ },
+ "https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": true,
+  "sha256": "6e89c5fb684529c27170749d52af75b898effede8820e37bb5cc1500d7891382",
+  "status": 200
+ },
+ "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.adm.gov.it/portale/documents/20182/6262318/Avviso+differimento+contributo+nazionale+al+1dic2026.pdf/079c8120-f8cb-90d2-e665-14e088a3c24a?t=1790177044981": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": true,
+  "sha256": "e238037b569cbea3bb964b6106f2677ee7f1c33801d00f4536a22add64db1c48",
+  "status": 200
+ },
+ "https://www.adm.gov.it/portale/en/avvisi-relazionioperatori-dogane": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.anpost.com/customs": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.bpost.be/en/faq/how-are-import-costs-calculated": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.deutschepost.de/de/hilfe-kundenservice/post-international/zollinformation/fragen-zu-kosten.html": {
+  "checked": "2026-12-04",
+  "skipped": "browser_only"
+ },
+ "https://www.dhl.com/es-es/home/express/products-and-solutions/products-and-services-overview/customs-services.html": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.edotto.com/articolo/tassa-sui-piccoli-pacchi-natura-ambito-di-applicazione-e-altre-novita": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.laposte.fr/conseils-pratiques/comment-payer-frais-de-douane-colis-international": {
+  "blocked": true,
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 403
+ },
+ "https://www.parcelandpostaltechnologyinternational.com/news/cross-border/etsy-introduces-upfront-delivery-duty-payments-to-simplify-shipping-between-uk-and-eu.html": {
+  "blocked": true,
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 403
+ },
+ "https://www.poste.it/assistenza/faq-dogana": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.postnl.nl/klantenservice/inklaringskosten/berekenen/": {
+  "checked": "2026-12-04",
+  "skipped": "browser_only"
+ },
+ "https://www.postnord.dk/siteassets/pdf/priser/eng/2026/en-prisark-importgebyr-1.-juli-v2.pdf": {
+  "blocked": true,
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 403
+ },
+ "https://www.revenue.ie/en/customs/individuals/union-handling-fee/how-the-fee-applies.aspx": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.revenue.ie/en/customs/individuals/union-handling-fee/index.aspx": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ },
+ "https://www.sra.nl/nieuws/259001/2026/03/nog-geen-nationale-handling-fee-in-nederland": {
+  "checked": "2026-12-04",
+  "fails": 0,
+  "pdf": false,
+  "status": 200
+ }
+}

@@ -30,6 +30,8 @@ carriers:
   source:
     url: https://www.deutschepost.de/de/hilfe-kundenservice/post-international/zollinformation/fragen-zu-kosten.html
     type: official
+    expect: ["7,50"]
+    linkcheck: browser_only  # times out for scripts; answers browsers
     checked: 2026-12-04
 
 - id: bpost
@@ -51,6 +53,7 @@ carriers:
   source:
     url: https://www.bpost.be/en/faq/how-are-import-costs-calculated
     type: official
+    expect: ["21.5 euros", "40 euros"]
     checked: 2026-12-04
 
 - id: an-post
@@ -70,6 +73,7 @@ carriers:
   source:
     url: https://www.anpost.com/customs
     type: official
+    expect: ["6.95"]
     checked: 2026-12-04
 
 unconfirmed:
@@ -95,6 +99,7 @@ gaps:
 - carrier: PostNL (NL)
   why: The calculation page timed out from our runner; the amount was not read.
   url: https://www.postnl.nl/klantenservice/inklaringskosten/berekenen/
+  linkcheck: browser_only
 - carrier: Correos (ES)
   why: The page names the fee ("Gestión de la importación de envíos de escaso valor") but sends you to the general tariffs for the amount.
   url: https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue

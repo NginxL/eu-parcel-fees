@@ -1,0 +1,45 @@
+name: Weekly source check
+
+# Wednesday: fetch every source URL (1 s apart). A source down two weeks in a
+# row, a changed PDF, or an `expect` figure missing from its official page opens
+# one issue labelled "source-check". State is kept in data/links.json.
+on:
+  schedule:
+    - cron: "23 6 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check sources
+        run: python -m epf.links --report report.md
+      - name: Commit state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/links.json
+          git diff --cached --quiet || git commit -m "Data: source check $(date -u +%Y-%m-%d)"
+          git push
+      - name: Open an issue if something needs a look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s report.md ]; then
+            gh label create source-check --color FBCA04 --description "Automatic weekly source check" 2>/dev/null || true
+            gh issue create --title "Source check $(date -u +%Y-%m-%d)" --label source-check --body-file report.md
+          fi

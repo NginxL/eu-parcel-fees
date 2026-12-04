@@ -49,6 +49,21 @@ The tests reproduce the four worked examples published by Irish Revenue ([How th
 
 `calc.js` and `calc.py` must agree to the cent: `tests/fixtures/calc_cases.json` holds 63 cases (60 random ones plus the published examples) computed by Python, and the Node tests check the browser calculator against them. After changing the data or `calc.py`, run `python -m epf.site --cases`.
 
+## Keeping the data fresh
+
+Three GitHub workflows:
+
+- `ci.yml` (every push and PR): validates the data, runs the Python and Node tests and builds the site.
+- `pages.yml` (every push to `main`): builds the site, appends changes to `data/events.json` (the RSS feed) and publishes it on GitHub Pages.
+- `links.yml` (Wednesdays): `python -m epf.links` fetches every source once, one second apart, and keeps the result in `data/links.json`. It opens one issue labelled `source-check` when:
+  - a figure listed under `expect` in an official source (for example `expect: ["21.5 euros", "40 euros"]` for bpost) is no longer in the page or PDF text, which usually means the amount or the date changed;
+  - a PDF changed;
+  - a source failed two weeks in a row (one failure is ignored).
+
+  401/403/429 answers are bot walls and are not reported. Sources marked `linkcheck: browser_only` time out for scripts (Deutsche Post, PostNL) and are not fetched; check them by hand. HTML pages are not hashed because they change every week for unrelated reasons.
+
+Nobody is on call: the issue is a prompt to check the source and send a PR.
+
 ## Rules for the data
 
 - `data/eu.yaml` holds the EU-wide rules; `data/countries/<iso>.yaml` one file per country.
@@ -58,6 +73,7 @@ The tests reproduce the four worked examples published by Irish Revenue ([How th
 - Amounts in another currency keep `amount_local`, `currency` and `fx` (the ECB reference rate and its date) next to `amount_eur`.
 - National fees are kept out of the VAT base until an official source says otherwise.
 - VAT rates: `python -m epf.vat <saved page> --write` updates every country from the Your Europe table (the page shows its own "Last checked" date, stored as `page_last_checked`).
+- An official source may list `expect`: short strings copied from the page that carry the figure (`"€3"`, `"1° dicembre 2026"`). The weekly check warns when one disappears.
 - `python -m epf.data` rejects files that break these rules (CI runs it).
 
 ## Development
@@ -67,6 +83,7 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m epf.data
 node --test tests/js       # browser calculator vs calc.py
+python -m epf.links         # source check (writes data/links.json)
 python -m epf.site _site   # then open _site/index.html through any static server
 ```
 

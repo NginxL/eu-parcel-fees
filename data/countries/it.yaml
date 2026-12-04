@@ -16,6 +16,7 @@ national_fees:
   source:
     url: https://www.adm.gov.it/portale/documents/20182/6262318/Avviso+differimento+contributo+nazionale+al+1dic2026.pdf/079c8120-f8cb-90d2-e665-14e088a3c24a?t=1790177044981
     type: official
+    expect: ["1° dicembre 2026"]
     checked: 2026-12-04
 unconfirmed:
 - claim: Whether the €2 contribution is part of the VAT base. ADM circular 4/2026 calls it an administrative contribution

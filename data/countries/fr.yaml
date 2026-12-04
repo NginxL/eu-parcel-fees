@@ -15,6 +15,7 @@ national_fees:
   source:
     url: https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne
     type: official
+    expect: ["abrogée le 1er juillet 2026"]
     checked: 2026-12-04
 unconfirmed: []
 customs_source:

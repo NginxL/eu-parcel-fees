@@ -1,0 +1,51 @@
+name: Pages
+
+# On every push to main: build the site, record changes to the key fields in
+# data/events.json (RSS) and data/snapshot.json, commit them back and publish.
+# Pushes made with GITHUB_TOKEN do not trigger workflows, so there is no loop.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Validate and test
+        run: |
+          python -m epf.data
+          python -m pytest -q
+          node --test tests/js/
+      - name: Build site
+        run: python -m epf.site _site
+      - name: Commit change log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json data/snapshot.json
+          git diff --cached --quiet || git commit -m "Data: change log $(date -u +%Y-%m-%d)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

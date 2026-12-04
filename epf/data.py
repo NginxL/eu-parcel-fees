@@ -43,6 +43,9 @@ def _official(src, where):
     _date(src.get("checked"), where + ".checked")
     if src.get("checked") is None:
         raise DataError(f"{where}: source needs a checked date")
+    exp = src.get("expect")
+    if exp is not None and (not isinstance(exp, list) or not all(isinstance(s, str) and s for s in exp)):
+        raise DataError(f"{where}: expect must be a list of non-empty strings found in the source")
 
 
 def validate_eu(d: dict) -> dict:
